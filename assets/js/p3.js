@@ -355,16 +355,36 @@
     const sticker = document.querySelector(".sticker");
     const skillsMi = document.querySelector(".mi[data-href='skills.html']");
     if (sticker && skillsMi) {
-      // tancap di kanan chip SKILLS — offset layout (bebas transform), tahan resize:
-      // 22px = chip SKILLS geser ke kanan saat .sel (translateX), offsetLeft belum ikut
-      // 21px = clearance 11px + 10px karena plat miring 5° (kotak CSS-nya lebih lebar dari bentuk visualnya)
-      // 23px = plat turun sedikit dari atas chip, dikoreksi rotasi yang bikin sudut atas naik ~11px
+      // tancap di kanan chip SKILLS. semua dihitung dari rect → transform chip
+      // (geser .sel 22px) otomatis ikut, gak perlu offset manual lagi.
       const place = () => {
-        sticker.style.left = (skillsMi.offsetLeft + skillsMi.offsetWidth + 22 + 21) + "px";
-        sticker.style.top = (skillsMi.offsetTop + 23) + "px";
+        const host = sticker.offsetParent || sticker.parentElement;
+        // buang override lebar dari hitungan sebelumnya, ukur lebar dasar dari CSS
+        sticker.style.removeProperty("--sub-w");
+        const baseW = sticker.offsetWidth || 183;
+        const pr = host.getBoundingClientRect();
+        const cr = skillsMi.getBoundingClientRect();
+        // celah 12px dari ujung kanan chip; tail berhenti di kanan panah ▶
+        const left = cr.right - pr.left + 12;
+        // sisi atas panel turun 0.4x tinggi label dari sisi atas chip
+        const top = cr.top - pr.top + cr.height * .4;
+        // kalau layar pendek: panelnya yang DIKECILIN (bukan digeser ke atas),
+        // biar tetap nempel di chip dan gak nabrak HUD
+        const hud = document.getElementById("hud-bottom");
+        const hudTop = (hud ? hud.getBoundingClientRect().top : innerHeight * .94) - pr.top;
+        const maxW = Math.max(112, (hudTop - 24 - top) / .92);
+        const w = Math.min(baseW, maxW);
+        if (w < baseW - .5) sticker.style.setProperty("--sub-w", w.toFixed(1) + "px");
+        sticker.style.left = left + "px";
+        sticker.style.top = top + "px";
       };
       place();
       addEventListener("resize", place);
+      // font pakai font-display:swap — ukuran chip berubah setelah font asli masuk,
+      // jadi posisi dihitung ulang begitu font siap (ini yang bikin panel meleset
+      // kalau window gak full screen / di-zoom)
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      addEventListener("load", place);
 
       let hideT = null;
       const show = () => { clearTimeout(hideT); sticker.classList.add("on"); };
