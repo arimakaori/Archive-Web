@@ -1,0 +1,12 @@
+# QA / scratch (screenshot headless, frame dump)
+_qa/
+_frames/
+
+# file mentah video — besar, cuma bahan, bukan yang dipakai halaman
+assets/video/Makoto-loop2menit.mp4
+assets/video/_source/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

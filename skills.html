@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive ◆ Skills</title>
+<link rel="stylesheet" href="assets/css/p3.css?v=10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 29,16 16,30 3,16' fill='%230d6bff'/></svg>">
+</head>
+<body data-page="skills">
+<script>document.body.className += " covered";</script>
+
+<div id="bg" aria-hidden="true">
+  <div id="bg-base"></div>
+
+  <!-- skills: video muter SATU putaran, lalu slideshow foto sketch 03/04/05, lalu balik video.
+       tiap background = .bg-slot. transisi = tepi miring menyapu (clip-path) → cuma background
+       yang berubah, konten halaman tak pernah tertutup -->
+  <div class="bg-slot bg-art on" id="slot-vid">
+    <video muted playsinline preload="metadata"
+           data-photos="assets/img/bg-project.jpg,assets/img/bg-music.jpg,assets/img/bg-gaming.jpg"
+           data-photo-ms="6000">
+      <source src="assets/video/Skill_P3R.mp4" type="video/mp4">
+    </video>
+  </div>
+  <img class="bg-slot" id="slot-p1" alt="">
+  <img class="bg-slot" id="slot-p2" alt="">
+
+  <div id="halftone"></div>
+  <div id="scrim"></div>
+
+  <!-- garis warna yang nempel di tepi wipe -->
+  <div id="bg-wipe" aria-hidden="true">
+    <div class="slash s2"></div>
+    <div class="slash s1"></div>
+    <div class="slash s3"></div>
+  </div>
+</div>
+
+<div id="shell">
+  <div id="hud-top">
+    <a class="hud-tag hud-home" href="index.html">Archive ◆ Fikri Aziz</a>
+    <div class="hud-tag alt">File 01 // Stats</div>
+  </div>
+
+  <div id="page">
+    <header class="pagehead">
+      <div>
+        <div class="eyebrow">Archive ◆ Vol.01</div>
+        <h1 class="head"><span class="ransom" data-ransom="SKILLS"></span></h1>
+      </div>
+      <a class="back" href="index.html">Esc ◄ Back</a>
+    </header>
+
+    <div class="skill-panel">
+      <div class="skill-group">
+        <h3>Core Stats</h3>
+        <div class="skill-line"><span class="name">Drawing</span><div class="bar"><i data-v="82"></i></div><b>82</b></div>
+        <div class="skill-line"><span class="name">Gaming</span><div class="bar"><i data-v="90"></i></div><b>90</b></div>
+        <div class="skill-line"><span class="name">Music</span><div class="bar"><i data-v="64"></i></div><b>64</b></div>
+        <div class="skill-line"><span class="name">Web</span><div class="bar"><i data-v="71"></i></div><b>71</b></div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Tools I Use</h3>
+        <div class="skill-line"><span class="name">Ibis Paint</span><div class="bar"><i data-v="74"></i></div><b>74</b></div>
+        <div class="skill-line"><span class="name">Clip Studio</span><div class="bar"><i data-v="46"></i></div><b>46</b></div>
+        <div class="skill-line"><span class="name">HTML / CSS</span><div class="bar"><i data-v="62"></i></div><b>62</b></div>
+        <div class="skill-line"><span class="name">JavaScript</span><div class="bar"><i data-v="40"></i></div><b>40</b></div>
+        <div class="skill-line"><span class="name">CapCut</span><div class="bar"><i data-v="58"></i></div><b>58</b></div>
+      </div>
+    </div>
+
+    <p class="paper small">
+      Angka masih estimasi feels-based, bukan kebanggaan palsu — aku update
+      sambil naik level. Klik kategori di bawah buat buka halaman detailnya.
+    </p>
+
+    <div class="chip-row">
+      <a class="chip" href="drawing.html"><span>▸ Drawing</span></a>
+      <a class="chip" href="gaming.html"><span>▸ Gaming</span></a>
+      <a class="chip" href="music.html"><span>▸ Music</span></a>
+    </div>
+  </div>
+
+  <div id="hud-bottom">
+    <a class="hud-esc hud-home" href="index.html"><span class="key">Esc</span>Back</a>
+    <button class="hud-cursor" type="button"><span class="key">C</span>Cursor</button>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div>
+  <div class="pane p2"></div>
+  <div class="pane p1"></div>
+</div>
+
+<div id="cursor" aria-hidden="true"></div>
+<audio id="sfx" src="assets/sfx/select.mp3" preload="auto"></audio>
+<script src="assets/js/p3.js?v=10" defer></script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+/* =========================================================
+   P3R ARCHIVE — Persona 3 Reload style design system
+   Pages: index / skills / about / project / drawing / gaming / music
+   ========================================================= */
+/* font asli UI P3R (subset Latin, sumber: p3r-pause-menu by deltea) */
+@font-face{
+  font-family:'NewRodin Pro';
+  src:url('../fonts/new-rodin-db.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Rodin Pro';
+  src:url('../fonts/rodin-m.woff2') format('woff2');
+  font-weight:400 500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Rodin Pro';
+  src:url('../fonts/rodin-db.woff2') format('woff2');
+  font-weight:600 900;font-style:normal;font-display:swap;
+}
+/* bobot extra — eksperimen gaya deltea (homepage) */
+@font-face{
+  font-family:'Rodin UB';
+  src:url('../fonts/rodin-ub.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Rodin EB';
+  src:url('../fonts/rodin-eb.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+}
+:root{
+  --blue:#0b52d8;
+  --blue-mid:#0d6bff;
+  --blue-deep:#083aa8;
+  --cyan:#7fe3ff;
+  --ink:#05060a;
+  --paper:#f5f2e9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:#020a1e;color:var(--paper);overflow:hidden;
+  font-family:'Rodin Pro','Arial Narrow',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+.display{font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;font-weight:400}
+
+/* ================= BACKGROUND ================= */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#020a1e}
+#bg-base{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 32% 18%, #11479f 0%, #0a2a72 38%, #04123a 70%, #020a1e 100%);
+}
+.bg-layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.bg-layer.on{opacity:1}
+.bg-art img{width:100%;height:100%;object-fit:cover;object-position:var(--art-pos,72% center);display:block}
+.bg-vid{width:100%;height:100%;object-fit:cover;object-position:var(--art-pos,70% center);display:block}
+/* home: two stacked videos crossfade at the loop seam (smooth loop) */
+body[data-page="home"] .home-vid{
+  position:absolute;inset:0;transition:opacity .75s ease;
+  transform:scaleX(-1) scale(1.02);          /* mirror: karakter ke kanan */
+}
+
+body[data-page="project"]  .bg-art{--art-pos:62% center}
+body[data-page="drawing"]  .bg-art{--art-pos:82% center}
+body[data-page="gaming"]   .bg-art{--art-pos:64% center}
+body[data-page="music"]    .bg-art{--art-pos:70% center}
+
+.star{position:absolute;opacity:.13;animation:spin 70s linear infinite;transform-origin:center}
+.star.s2{animation-duration:110s;animation-direction:reverse;opacity:.09}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#halftone{
+  position:absolute;inset:-160px;opacity:.55;mix-blend-mode:multiply;
+  background-image:radial-gradient(circle, rgba(0,0,20,.38) 1.5px, transparent 1.6px);
+  background-size:13px 13px;
+  /* drift lewat transform (GPU), BUKAN background-position:
+     background-position = fullscreen repaint tiap frame + blend ulang ke video = lemot */
+  animation:halftoneDrift 30s linear infinite;
+  will-change:transform;
+}
+/* 130px = 10 tile pas (13px) → geser kelipatan tile, pola gak pernah kelihatan nyambung */
+@keyframes halftoneDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-130px,130px,0)}}
+body[data-page="skills"] #halftone{opacity:.22}
+body:not([data-page="home"]) #halftone{opacity:.3}
+
+#scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(95deg, rgba(1,10,36,.82) 0%, rgba(1,10,36,.55) 26%, rgba(1,10,36,.18) 48%, transparent 66%),
+    radial-gradient(ellipse at 42% 50%, transparent 36%, rgba(0,0,0,.55) 100%);
+}
+
+/* ================= SHELL / HUD ================= */
+#shell{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;pointer-events:none}
+#shell button,#shell a{pointer-events:auto}
+#hud-top{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 28px 0;gap:12px}
+.hud-tag{
+  background:var(--ink);color:var(--paper);font-weight:700;
+  letter-spacing:.16em;font-size:13px;text-transform:uppercase;
+  padding:5px 14px;transform:rotate(-2deg);
+  box-shadow:5px 5px 0 rgba(0,0,0,.4);
+}
+.hud-tag.alt{background:var(--blue-mid);box-shadow:5px 5px 0 rgba(0,0,0,.5);transform:rotate(1.5deg)}
+#hud-bottom{
+  padding:0 28px 16px;display:flex;gap:20px;align-items:center;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.95;
+}
+#hud-bottom .key{
+  display:inline-block;background:var(--paper);color:var(--ink);font-weight:700;
+  padding:2px 8px;margin-right:6px;transform:skewX(-10deg);
+}
+#clock{margin-left:auto;font-weight:700;letter-spacing:.14em;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+
+/* HUD home shortcuts (brand tag + Esc chip) are clickable */
+a.hud-tag{color:var(--paper);cursor:pointer;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
+a.hud-tag:hover{transform:rotate(-2deg) translate(2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.4)}
+#hud-bottom a.hud-esc{color:var(--paper);cursor:pointer;text-decoration:none;transition:opacity .15s}
+#hud-bottom a.hud-esc .key{transition:background .15s,color .15s}
+#hud-bottom a.hud-esc:hover{opacity:.72}
+#hud-bottom a.hud-esc:hover .key{background:var(--blue-mid);color:var(--paper)}
+#hud-bottom button.hud-cursor{background:none;border:0;padding:0;color:var(--paper);cursor:pointer;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;transition:opacity .15s}
+#hud-bottom button.hud-cursor .key{transition:background .15s,color .15s}
+#hud-bottom button.hud-cursor:hover{opacity:.72}
+#hud-bottom button.hud-cursor:hover .key{background:var(--blue-mid);color:var(--paper)}
+#hud-bottom button.off{opacity:.45}
+#hud-bottom button.bgm-chip{
+  background:none;border:0;cursor:pointer;color:var(--paper);
+  font-family:inherit;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  display:inline-flex;align-items:center;opacity:.95;
+  text-shadow:2px 2px 0 rgba(0,0,0,.7);
+  transition:opacity .15s ease;
+  padding:0;
+}
+#hud-bottom button.bgm-chip .key{
+  display:inline-block;background:var(--paper);color:var(--ink);font-weight:700;
+  padding:2px 8px;margin-right:6px;transform:skewX(-10deg);
+  transition:background .15s,color .15s;
+}
+#hud-bottom button.bgm-chip:hover{opacity:.72}
+#hud-bottom button.bgm-chip:hover .key{background:var(--blue-mid);color:var(--paper)}
+
+/* ================= HOME ================= */
+#stage{flex:1;position:relative;overflow:hidden}
+#home{
+  position:absolute;left:5vw;top:14vh;
+  display:flex;flex-direction:column;align-items:flex-start;
+  pointer-events:auto;max-width:52vw;
+}
+body:not([data-page="home"]) #home{display:none}
+.eyebrow{
+  font-size:clamp(11px,1.15vw,15px);letter-spacing:.5em;text-transform:uppercase;
+  font-weight:700;margin-bottom:1.4vh;
+  text-shadow:2px 2px 0 rgba(0,0,0,.8);
+}
+.big-name{display:flex;flex-direction:column;line-height:.84;margin-bottom:2.2vh}
+.big-name .ransom{display:block;white-space:nowrap}
+.ch{
+  display:inline-block;line-height:1;
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:clamp(42px,6.4vw,92px);
+  margin-right:-.02em;
+  text-shadow:4px 4px 0 rgba(0,0,0,.45);
+  -webkit-text-stroke:1.6px currentColor;   /* gendongin stroke huruf ransom */
+}
+.head .ch{font-size:clamp(30px,5vw,68px)}
+.ch.box{background:var(--ink);color:var(--paper);padding:.02em .07em;margin-right:.01em;text-shadow:none}
+.ch.boxw{background:var(--paper);color:var(--ink);padding:.02em .07em;margin-right:.01em;text-shadow:none}
+.ch.blue{color:var(--cyan)}
+/* [deltea — aktif] nama (home) & judul halaman (sub): Rodin UB italic + tracking rapat.
+   sisanya — eyebrow, core stats, card, label — tetap NewRodin Pro */
+.big-name .ransom,.head .ransom{letter-spacing:-.07em}
+.big-name .ch,.head .ch{
+  font-family:'Rodin UB','NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-style:italic;margin-right:0;
+}
+.tagline{
+  max-width:430px;background:var(--ink);color:var(--paper);
+  font-size:clamp(12px,1.2vw,16px);line-height:1.55;
+  padding:13px 17px;transform:rotate(-1deg);
+  box-shadow:7px 7px 0 rgba(0,0,0,.45);margin-bottom:2.8vh;
+}
+#menu{display:flex;flex-direction:column;align-items:flex-start;gap:.2vh}
+.mi{
+  position:relative;isolation:isolate;display:block;background:none;border:0;cursor:pointer;
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:clamp(20px,2.8vw,40px);line-height:1.14;letter-spacing:.01em;
+  color:var(--paper);text-align:left;padding:3px 44px 3px 12px;
+  transform:skewX(-9deg);text-shadow:3px 3px 0 rgba(0,0,0,.7);
+  text-decoration:none;
+  transition:transform .18s cubic-bezier(.7,0,.25,1), color .12s;
+}
+.mi::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .22s cubic-bezier(.7,0,.25,1);
+  box-shadow:7px 7px 0 rgba(0,0,0,.5);
+}
+.mi.sel{transform:skewX(-9deg) translateX(22px) scale(1.02);color:var(--ink);text-shadow:none}
+.mi.sel::before{transform:scaleX(1)}
+.mi .mark{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(8deg);
+  font-size:.5em;opacity:0;transition:opacity .12s;color:var(--blue-mid);
+}
+.mi.sel .mark{opacity:1}
+.mi:focus-visible{outline:3px dashed var(--paper);outline-offset:5px}
+/* [deltea — aktif] menu home: Rodin UB + tracking rapat */
+.mi{font-family:'Rodin UB','NewRodin Pro','Arial Black',Impact,sans-serif;letter-spacing:-.05em}
+#quick{display:flex;gap:14px;margin-top:3.2vh;flex-wrap:wrap}
+.mi-chip{
+  background:rgba(5,6,10,.85);color:var(--paper);text-decoration:none;
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 20px;transform:skewX(-8deg);
+  box-shadow:5px 5px 0 rgba(0,0,0,.45);
+  transition:.15s;
+}
+.mi-chip span{display:inline-block;transform:skewX(8deg)}
+.mi-chip:hover{background:var(--paper);color:var(--ink);transform:skewX(-8deg) scale(1.07)}
+
+/* ================= STICKER GALERI (homepage) =================
+   plat biru hampir persegi, miring sendiri (5°), sudut kanan-atas &
+   kiri-bawah dipotong. tiga bar kertas putih di DALAM plat, tiap bar
+   miring sendiri-sendiri (-4° / +4° / -5°) biar berasa kolase tangan.
+   hover satu bar = bar itu membesar + teks ganti warna.
+   klik = wipe penuh (data-nav). posisi left/top diisi p3.js */
+.sticker{
+  --cut:36px;
+  --tilt:5deg;
+  position:absolute;z-index:6;
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  width:272px;
+  padding:38px 50px 92px 47px;
+  /* hidden default — muncul pas hover SKILLS (p3.js toggle .on) */
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:rotate(var(--tilt)) translate(-16px,10px);
+  transition:opacity .16s ease,transform .22s cubic-bezier(.7,0,.25,1),visibility 0s .22s;
+}
+/* bayangan hitam: duplikat plat, digeser — shadow keras tanpa blur */
+.sticker::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);
+  transform:translate(10px,10px);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+}
+/* plat biru, dua sudut dipotong */
+.sticker::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(170deg,#0d63f0 0%,#0b5ce6 55%,#0a4fd0 100%);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+}
+.sticker.on{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:rotate(var(--tilt)) translate(0,0);
+  transition:opacity .16s ease,transform .22s cubic-bezier(.7,0,.25,1),visibility 0s;
+}
+html.qa .sticker{opacity:1;visibility:visible;pointer-events:auto;transform:rotate(var(--tilt))}
+/* bar kertas — duduk di dalam plat, tiap bar punya kemiringan sendiri */
+.sticker a{
+  --r:-4deg;
+  position:relative;z-index:2;display:block;
+  padding:10px 12px 11px 15px;
+  background:#fff;color:var(--ink);
+  font-family:'Rodin UB','NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-style:italic;font-size:21px;line-height:1;letter-spacing:-.02em;
+  text-decoration:none;
+  transform:rotate(calc(var(--r) - var(--tilt)));
+  box-shadow:7px 7px 0 rgba(5,6,10,.92);
+  transition:transform .18s cubic-bezier(.7,0,.25,1),color .14s;
+}
+.sticker a:nth-of-type(2){--r:4deg}
+.sticker a:nth-of-type(3){--r:-5deg}
+/* hover: bar itu membesar relatif terhadap dua lainnya, teks jadi biru */
+.sticker a:hover{transform:rotate(calc(var(--r) - var(--tilt))) scale(1.06);color:var(--blue-mid)}
+.sticker a:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+
+/* ================= SUB PAGES ================= */
+#page{
+  flex:1;position:relative;overflow-y:auto;overflow-x:hidden;
+  padding:24px 6vw 64px;pointer-events:auto;
+  scrollbar-width:thin;scrollbar-color:var(--blue-mid) transparent;
+}
+#page::-webkit-scrollbar{width:8px}
+#page::-webkit-scrollbar-thumb{background:var(--blue-mid)}
+.pagehead{display:flex;align-items:flex-end;gap:26px;margin:6px 0 30px;flex-wrap:wrap}
+.pagehead .eyebrow{margin-bottom:8px}
+.head{
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:clamp(34px,5.6vw,72px);line-height:1.05;text-transform:uppercase;
+  text-shadow:6px 6px 0 rgba(0,0,0,.55);display:inline-block;position:relative;
+}
+.head::after{
+  content:"";position:absolute;left:-8px;bottom:-10px;height:10px;width:106%;
+  background:var(--blue-mid);transform:skewX(-24deg);
+}
+.back{
+  display:inline-block;border:0;cursor:pointer;text-decoration:none;
+  background:var(--paper);color:var(--ink);font-weight:700;font-family:inherit;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 13px;transform:rotate(-2deg);margin-bottom:14px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.5);
+}
+.back:hover{background:var(--blue-mid);color:var(--paper);transform:rotate(-2deg) scale(1.05)}
+
+/* ---- paper card ---- */
+.paper{
+  max-width:760px;background:var(--paper);color:var(--ink);
+  padding:28px 32px;font-size:18px;line-height:1.6;
+  clip-path:polygon(0 4%, 2% 0, 100% 0, 100% 94%, 98% 100%, 0 100%);
+  transform:rotate(-.4deg);box-shadow:11px 11px 0 rgba(0,0,0,.55);
+  margin:30px 0;
+}
+.paper strong,.hl{
+  background:var(--ink);color:var(--paper);padding:1px 7px;font-weight:700;
+}
+.paper.small{font-size:15.5px;padding:22px 26px;max-width:620px}
+.paper .dim{color:#5a5a60}
+
+/* ---- skill bars ---- */
+.skill-panel{max-width:780px;margin-bottom:8px}
+.skill-group{margin-bottom:30px}
+.skill-group h3{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:17px;text-transform:uppercase;letter-spacing:.12em;
+  padding:6px 16px;transform:rotate(-1.5deg);margin-bottom:16px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.skill-line{display:flex;align-items:center;gap:14px;margin:10px 0;max-width:640px}
+.skill-line .name{
+  width:170px;flex-shrink:0;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;font-size:14px;color:var(--paper);
+  text-shadow:2px 2px 0 rgba(0,0,0,.8);
+}
+.bar{
+  flex:1;height:15px;position:relative;transform:skewX(-18deg);
+  background:repeating-linear-gradient(90deg, rgba(245,242,233,.25) 0 8px, transparent 8px 12px);
+}
+.bar i{
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  background:repeating-linear-gradient(90deg, var(--paper) 0 8px, transparent 8px 12px);
+  transition:width 1s cubic-bezier(.2,1,.3,1);
+}
+.skill-line b{
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;font-size:15px;
+  width:44px;text-align:right;color:var(--paper);text-shadow:2px 2px 0 rgba(0,0,0,.8);
+}
+
+/* ---- paper grid cards (project / gaming / music) ---- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:26px 32px;max-width:1100px;margin-top:6px;
+}
+.card{
+  position:relative;isolation:isolate;color:var(--ink);text-decoration:none;
+  padding:20px 22px 16px;display:block;
+  transform:rotate(var(--tilt,0deg));
+  transition:transform .18s cubic-bezier(.7,0,.3,1), filter .18s;
+  filter:drop-shadow(8px 8px 0 rgba(0,0,0,.5));
+  /* tanpa content-visibility: .tag nongol 12px di atas card —
+     paint containment c-v bakal motongnya */
+}
+.card::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
+  clip-path:polygon(0 6%, 3% 0, 100% 0, 100% 88%, 97% 100%, 0 100%);
+}
+.card>*{position:relative}
+.card:hover{
+  transform:rotate(0deg) scale(1.03);
+  filter:drop-shadow(10px 10px 0 var(--ink));z-index:3;
+}
+.card .tag{
+  position:absolute;top:-12px;right:14px;
+  background:var(--ink);color:var(--paper);
+  font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 12px;transform:rotate(2deg);
+}
+.card .tag::before{
+  content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--lc,var(--blue-mid));margin-right:7px;
+}
+.card h3{
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:20px;line-height:1.05;text-transform:uppercase;margin-bottom:10px;
+}
+.card p{font-size:15.5px;line-height:1.45;min-height:42px;color:#2c2c2c}
+.card .meta{
+  margin-top:14px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+}
+.card .meta .go{
+  background:var(--blue-mid);color:var(--paper);padding:4px 12px;
+  transform:skewX(-10deg);transition:background .15s;
+}
+.card .meta .star-rank{color:var(--blue-mid)}
+.card:hover .meta .go{background:var(--ink)}
+.card.add{
+  color:rgba(245,242,233,.75);display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;min-height:180px;
+}
+.card.add::before{
+  background:rgba(5,6,10,.35);
+  clip-path:none;border:3px dashed rgba(245,242,233,.45);
+}
+.card.add p{color:rgba(245,242,233,.6)}
+
+/* ---- drawing gallery ---- */
+.gallery{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:26px 24px;max-width:1080px;margin-top:6px;
+}
+.frame{
+  background:var(--paper);color:var(--ink);padding:10px 10px 34px;
+  position:relative;transform:rotate(var(--tilt,0deg));
+  box-shadow:8px 8px 0 rgba(0,0,0,.45);
+  transition:transform .18s cubic-bezier(.7,0,.3,1), box-shadow .18s;
+  /* c-v JANGAN di sini — lakban ::before nongol -11px ke atas, pasti kepotong.
+     skip-render dipindah ke img (bagian mahal), lihat .frame img */
+}
+.frame:nth-child(odd){--tilt:1.6deg}
+.frame:nth-child(even){--tilt:-1.3deg}
+.frame:hover{transform:rotate(0deg) scale(1.04);z-index:3;box-shadow:10px 10px 0 var(--ink)}
+.frame img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;filter:contrast(1.05) saturate(1.05);
+  /* perf: skip-render utk gambar di luar layar — di level img, bukan .frame,
+     biar lakban & shadow polaroid gak ter-clip paint containment */
+  content-visibility:auto;contain-intrinsic-size:280px 210px;
+}
+.frame figcaption{
+  margin-top:9px;text-align:center;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:11px;
+}
+.frame::before{
+  content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:84px;height:24px;background:var(--blue-mid);opacity:.9;
+  clip-path:polygon(4% 0, 96% 8%, 100% 92%, 0 100%);
+}
+
+/* ---- polaroid (about) ---- */
+.about-photo{
+  float:right;width:min(230px,40%);margin:0 4px 16px 22px;
+  background:#fff;padding:10px 10px 34px;position:relative;
+  transform:rotate(3deg);box-shadow:8px 8px 0 rgba(0,0,0,.25);
+}
+.about-photo img{width:100%;display:block;filter:contrast(1.05)}
+.about-photo::before{
+  content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg);
+  width:88px;height:25px;background:var(--blue-mid);opacity:.9;
+  clip-path:polygon(4% 0, 96% 8%, 100% 92%, 0 100%);
+}
+.about-photo figcaption{
+  text-align:center;margin-top:8px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:12px;
+}
+@media (max-width:860px){.about-photo{float:none;margin:0 auto 18px;transform:rotate(1deg)}}
+
+/* ---- timeline (about) ---- */
+.tl{list-style:none;margin-top:14px}
+.tl li{padding:7px 0;border-bottom:2px dashed rgba(5,6,10,.22);font-weight:600}
+.tl li:last-child{border-bottom:0}
+.tl b{
+  display:inline-block;background:var(--blue-mid);color:var(--paper);
+  padding:0 10px;margin-right:12px;transform:skewX(-8deg);font-weight:700;
+}
+
+/* ---- chips (links row) ---- */
+.chip-row{display:flex;flex-wrap:wrap;gap:18px;margin:28px 0 10px}
+.chip{
+  background:var(--ink);color:var(--paper);text-decoration:none;
+  font-family:'NewRodin Pro','Arial Black',Impact,sans-serif;
+  font-size:15px;text-transform:uppercase;letter-spacing:.06em;
+  padding:12px 24px;transform:skewX(-8deg) rotate(-1deg);
+  box-shadow:6px 6px 0 rgba(0,0,0,.45);
+  transition:.15s;
+}
+.chip span{display:inline-block;transform:skewX(8deg)}
+.chip:hover{background:var(--blue-mid);transform:skewX(-8deg) rotate(0) scale(1.06)}
+
+/* ================= WIPE ================= */
+#wipe{position:fixed;inset:-10%;z-index:80;pointer-events:none}
+#wipe .pane{position:absolute;inset:0;transform:translateX(135%) skewX(-14deg)}
+#wipe .p1{background:var(--paper)}
+#wipe .p2{background:var(--ink)}
+#wipe .p3{background:var(--blue-mid)}
+/* reveal (page load): panes slide away, staggered */
+body:not(.covered) #wipe .pane{
+  transform:translateX(150%) skewX(-14deg);
+  transition:transform .62s cubic-bezier(.75,0,.2,1);
+}
+body:not(.covered) #wipe .p2{transition-delay:.06s}
+body:not(.covered) #wipe .p3{transition-delay:.12s}
+/* cover (navigating out): panes slam in fast */
+body.covered #wipe .pane{
+  transform:translateX(0) skewX(-14deg);
+  transition:transform .34s cubic-bezier(.8,0,.2,1);
+}
+
+/* ================= SKILLS BG SLIDESHOW ================= */
+/* tiap background = slot. video & foto menumpuk; yang aktif paling atas */
+#bg .bg-slot{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;
+  object-fit:cover;object-position:var(--art-pos,72% center);
+}
+#bg .bg-slot>video{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--art-pos,72% center)}
+#bg img.bg-slot{opacity:0}                     /* foto padam sampai giliran */
+#bg #halftone,#bg #scrim{z-index:4}            /* tetap di atas semua slot */
+
+/* garis warna khas P3R yang nempel di tepi wipe — tipis, bukan penutup layar */
+#bg-wipe{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+#bg-wipe .slash{
+  position:absolute;top:-30%;height:160%;width:1.4vw;
+  transform:translateX(-30vw) skewX(-14deg);
+  will-change:transform;
+}
+#bg-wipe .s1{background:var(--paper)}
+#bg-wipe .s2{background:var(--ink);width:2.8vw}
+#bg-wipe .s3{background:var(--blue-mid);width:2vw}
+
+/* ================= CURSOR ================= */
+@media (pointer:fine){body.cursor-on, body.cursor-on *{cursor:none !important}}
+#cursor{
+  position:fixed;left:0;top:0;width:48px;height:48px;z-index:9999;display:none;
+  pointer-events:none;background-repeat:no-repeat;background-position:0 0;
+  background-image:url("../cursors/normal.png");
+  margin:-3px 0 0 -4px;
+  will-change:transform;
+}
+#cursor.link{background-image:url("../cursors/link.png");margin:-6px 0 0 -6px}
+body.cursor-off #cursor{display:none !important}
+body.cursor-off, body.cursor-off *{cursor:auto !important}
+
+/* ================= RESPONSIVE / MOTION ================= */
+html.qa #wipe{display:none !important}
+html.qa body.cursor-on, html.qa body.cursor-on *{cursor:auto !important}
+@media (max-width:900px){
+  #home{left:6vw;right:6vw;top:auto;bottom:12vh;max-width:none}
+  .ch{font-size:clamp(36px,10vw,58px)}
+  .mi{font-size:clamp(20px,5.6vw,30px)}
+  .tagline{max-width:none}
+  .sticker{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:rotate(var(--tilt));margin:2.4vh 0 0 26px}
+  #hud-bottom{font-size:11px;gap:12px;flex-wrap:wrap}
+  #scrim{background:linear-gradient(0deg, rgba(1,10,36,.88) 0%, rgba(1,10,36,.5) 42%, rgba(1,10,36,.22) 64%, transparent 82%)}
+  .pagehead{align-items:flex-start;flex-direction:column;gap:10px}
+  .back{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}

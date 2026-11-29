@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96" fill="none">
+  <!-- Subtle dark shadow offset -->
+  <polygon points="18,16 306,12 296,86 8,90" fill="#03070e" opacity="0.7"/>
+  <!-- Main white slanted bar -->
+  <polygon points="14,10 300,6 290,80 4,84" fill="#ffffff"/>
+  <!-- Sharp right-pointing connector arrow -->
+  <polygon points="294,20 352,44 290,68 302,44" fill="#ffffff"/>
+  <!-- Inner Persona blue accent triangle -->
+  <polygon points="298,32 332,44 296,56" fill="#1769aa"/>
+</svg>

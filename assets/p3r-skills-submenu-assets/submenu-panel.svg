@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" fill="none">
+  <defs>
+    <linearGradient id="midBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d3b66"/>
+      <stop offset="55%" stop-color="#175d94"/>
+      <stop offset="100%" stop-color="#2176b5"/>
+    </linearGradient>
+    <linearGradient id="cyanShardGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7fd8ff"/>
+      <stop offset="100%" stop-color="#d4f3ff"/>
+    </linearGradient>
+    <linearGradient id="darkPanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d17"/>
+      <stop offset="100%" stop-color="#0b1829"/>
+    </linearGradient>
+    <clipPath id="panelClip">
+      <polygon points="56,52 544,24 522,334 42,350"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer sharp black shadow & protruding P3R shards -->
+  <polygon points="66,64 562,32 540,350 56,368" fill="#03060c" opacity="0.88"/>
+  <!-- Top-right jagged spike -->
+  <polygon points="502,26 530,8 552,38 528,44" fill="#04080f"/>
+  <polygon points="512,28 529,15 542,34" fill="#1b6da8"/>
+  <!-- Bottom-right sharp corner spike -->
+  <polygon points="528,288 566,356 492,348" fill="#03070e"/>
+  <polygon points="526,312 552,348 508,342" fill="#0f4775"/>
+
+  <!-- Main dark container -->
+  <polygon points="56,52 544,24 522,334 42,350" fill="url(#darkPanelGrad)" stroke="#04080f" stroke-width="4"/>
+
+  <!-- Clipped interior bands & geometric accents -->
+  <g clip-path="url(#panelClip)">
+    <!-- Top-left ice-blue corner wedge -->
+    <polygon points="48,46 142,40 48,108" fill="#9be2ff"/>
+    <polygon points="48,46 108,42 48,86" fill="#ffffff" opacity="0.85"/>
+
+    <!-- Top-left halftone dots -->
+    <g>
+      <circle cx="72.0" cy="58.0" r="3.60" fill="#5cc8f5" opacity="0.65"/><circle cx="83.0" cy="58.0" r="3.31" fill="#5cc8f5" opacity="0.65"/><circle cx="94.0" cy="58.0" r="3.02" fill="#5cc8f5" opacity="0.65"/><circle cx="105.0" cy="58.0" r="2.73" fill="#5cc8f5" opacity="0.65"/><circle cx="116.0" cy="58.0" r="2.44" fill="#5cc8f5" opacity="0.65"/><circle cx="127.0" cy="58.0" r="2.16" fill="#5cc8f5" opacity="0.65"/><circle cx="138.0" cy="58.0" r="1.87" fill="#5cc8f5" opacity="0.65"/><circle cx="149.0" cy="58.0" r="1.58" fill="#5cc8f5" opacity="0.65"/><circle cx="160.0" cy="58.0" r="1.29" fill="#5cc8f5" opacity="0.65"/><circle cx="171.0" cy="58.0" r="1.00" fill="#5cc8f5" opacity="0.65"/><circle cx="182.0" cy="58.0" r="0.71" fill="#5cc8f5" opacity="0.65"/><circle cx="77.5" cy="68.0" r="3.23" fill="#5cc8f5" opacity="0.65"/><circle cx="88.5" cy="68.0" r="2.94" fill="#5cc8f5" opacity="0.65"/><circle cx="99.5" cy="68.0" r="2.65" fill="#5cc8f5" opacity="0.65"/><circle cx="110.5" cy="68.0" r="2.36" fill="#5cc8f5" opacity="0.65"/><circle cx="121.5" cy="68.0" r="2.07" fill="#5cc8f5" opacity="0.65"/><circle cx="132.5" cy="68.0" r="1.78" fill="#5cc8f5" opacity="0.65"/><circle cx="143.5" cy="68.0" r="1.49" fill="#5cc8f5" opacity="0.65"/><circle cx="154.5" cy="68.0" r="1.20" fill="#5cc8f5" opacity="0.65"/><circle cx="165.5" cy="68.0" r="0.91" fill="#5cc8f5" opacity="0.65"/><circle cx="72.0" cy="78.0" r="2.85" fill="#5cc8f5" opacity="0.65"/><circle cx="83.0" cy="78.0" r="2.56" fill="#5cc8f5" opacity="0.65"/><circle cx="94.0" cy="78.0" r="2.27" fill="#5cc8f5" opacity="0.65"/><circle cx="105.0" cy="78.0" r="1.98" fill="#5cc8f5" opacity="0.65"/><circle cx="116.0" cy="78.0" r="1.70" fill="#5cc8f5" opacity="0.65"/><circle cx="127.0" cy="78.0" r="1.41" fill="#5cc8f5" opacity="0.65"/><circle cx="138.0" cy="78.0" r="1.12" fill="#5cc8f5" opacity="0.65"/><circle cx="149.0" cy="78.0" r="0.83" fill="#5cc8f5" opacity="0.65"/><circle cx="77.5" cy="88.0" r="2.48" fill="#5cc8f5" opacity="0.65"/><circle cx="88.5" cy="88.0" r="2.19" fill="#5cc8f5" opacity="0.65"/><circle cx="99.5" cy="88.0" r="1.90" fill="#5cc8f5" opacity="0.65"/><circle cx="110.5" cy="88.0" r="1.61" fill="#5cc8f5" opacity="0.65"/><circle cx="121.5" cy="88.0" r="1.32" fill="#5cc8f5" opacity="0.65"/><circle cx="132.5" cy="88.0" r="1.03" fill="#5cc8f5" opacity="0.65"/><circle cx="143.5" cy="88.0" r="0.74" fill="#5cc8f5" opacity="0.65"/><circle cx="72.0" cy="98.0" r="2.10" fill="#5cc8f5" opacity="0.65"/><circle cx="83.0" cy="98.0" r="1.81" fill="#5cc8f5" opacity="0.65"/><circle cx="94.0" cy="98.0" r="1.53" fill="#5cc8f5" opacity="0.65"/><circle cx="105.0" cy="98.0" r="1.24" fill="#5cc8f5" opacity="0.65"/><circle cx="116.0" cy="98.0" r="0.95" fill="#5cc8f5" opacity="0.65"/><circle cx="77.5" cy="108.0" r="1.73" fill="#5cc8f5" opacity="0.65"/><circle cx="88.5" cy="108.0" r="1.44" fill="#5cc8f5" opacity="0.65"/><circle cx="99.5" cy="108.0" r="1.15" fill="#5cc8f5" opacity="0.65"/><circle cx="110.5" cy="108.0" r="0.86" fill="#5cc8f5" opacity="0.65"/><circle cx="72.0" cy="118.0" r="1.36" fill="#5cc8f5" opacity="0.65"/><circle cx="83.0" cy="118.0" r="1.07" fill="#5cc8f5" opacity="0.65"/><circle cx="94.0" cy="118.0" r="0.78" fill="#5cc8f5" opacity="0.65"/>
+    </g>
+
+    <!-- Top-right sharp angular shards (dark blue & black) -->
+    <polygon points="426,28 548,20 538,136 474,98" fill="#0f3e66"/>
+    <polygon points="454,26 544,20 506,112" fill="#050b14"/>
+    <polygon points="484,26 534,22 528,96" fill="#1d6fa8" opacity="0.85"/>
+    <line x1="444" y1="30" x2="518" y2="118" stroke="#7fd8ff" stroke-width="2.5" opacity="0.7"/>
+    <line x1="470" y1="28" x2="536" y2="104" stroke="#03070e" stroke-width="5"/>
+
+    <!-- Middle slanted blue band (for GAMING) -->
+    <polygon points="46,162 548,130 538,236 38,242" fill="url(#midBandGrad)"/>
+    <!-- Crisp highlight edge on top of middle band -->
+    <polyline points="46,162 548,130" stroke="#7fd8ff" stroke-width="2.5" opacity="0.75"/>
+    <!-- Dark slash divider under middle band -->
+    <polygon points="38,236 538,230 536,246 38,248" fill="#04080f"/>
+
+    <!-- Bottom-left subtle dark blue diagonal accent -->
+    <polygon points="40,250 112,348 40,352" fill="#0e3a5e" opacity="0.75"/>
+    <line x1="48" y1="266" x2="96" y2="346" stroke="#4fb9ec" stroke-width="2" opacity="0.5"/>
+
+    <!-- Bottom-right halftone dots -->
+    <g>
+      <circle cx="494.0" cy="248.0" r="0.94" fill="#5cc8f5" opacity="0.6"/><circle cx="505.0" cy="248.0" r="1.20" fill="#5cc8f5" opacity="0.6"/><circle cx="516.0" cy="248.0" r="1.45" fill="#5cc8f5" opacity="0.6"/><circle cx="477.5" cy="258.0" r="0.82" fill="#5cc8f5" opacity="0.6"/><circle cx="488.5" cy="258.0" r="1.08" fill="#5cc8f5" opacity="0.6"/><circle cx="499.5" cy="258.0" r="1.33" fill="#5cc8f5" opacity="0.6"/><circle cx="510.5" cy="258.0" r="1.59" fill="#5cc8f5" opacity="0.6"/><circle cx="521.5" cy="258.0" r="1.84" fill="#5cc8f5" opacity="0.6"/><circle cx="450.0" cy="268.0" r="0.71" fill="#5cc8f5" opacity="0.6"/><circle cx="461.0" cy="268.0" r="0.96" fill="#5cc8f5" opacity="0.6"/><circle cx="472.0" cy="268.0" r="1.22" fill="#5cc8f5" opacity="0.6"/><circle cx="483.0" cy="268.0" r="1.47" fill="#5cc8f5" opacity="0.6"/><circle cx="494.0" cy="268.0" r="1.73" fill="#5cc8f5" opacity="0.6"/><circle cx="505.0" cy="268.0" r="1.98" fill="#5cc8f5" opacity="0.6"/><circle cx="516.0" cy="268.0" r="2.24" fill="#5cc8f5" opacity="0.6"/><circle cx="444.5" cy="278.0" r="0.84" fill="#5cc8f5" opacity="0.6"/><circle cx="455.5" cy="278.0" r="1.10" fill="#5cc8f5" opacity="0.6"/><circle cx="466.5" cy="278.0" r="1.35" fill="#5cc8f5" opacity="0.6"/><circle cx="477.5" cy="278.0" r="1.61" fill="#5cc8f5" opacity="0.6"/><circle cx="488.5" cy="278.0" r="1.86" fill="#5cc8f5" opacity="0.6"/><circle cx="499.5" cy="278.0" r="2.12" fill="#5cc8f5" opacity="0.6"/><circle cx="510.5" cy="278.0" r="2.37" fill="#5cc8f5" opacity="0.6"/><circle cx="521.5" cy="278.0" r="2.63" fill="#5cc8f5" opacity="0.6"/><circle cx="417.0" cy="288.0" r="0.72" fill="#5cc8f5" opacity="0.6"/><circle cx="428.0" cy="288.0" r="0.98" fill="#5cc8f5" opacity="0.6"/><circle cx="439.0" cy="288.0" r="1.23" fill="#5cc8f5" opacity="0.6"/><circle cx="450.0" cy="288.0" r="1.49" fill="#5cc8f5" opacity="0.6"/><circle cx="461.0" cy="288.0" r="1.74" fill="#5cc8f5" opacity="0.6"/><circle cx="472.0" cy="288.0" r="2.00" fill="#5cc8f5" opacity="0.6"/><circle cx="483.0" cy="288.0" r="2.25" fill="#5cc8f5" opacity="0.6"/><circle cx="494.0" cy="288.0" r="2.51" fill="#5cc8f5" opacity="0.6"/><circle cx="505.0" cy="288.0" r="2.76" fill="#5cc8f5" opacity="0.6"/><circle cx="516.0" cy="288.0" r="3.02" fill="#5cc8f5" opacity="0.6"/><circle cx="411.5" cy="298.0" r="0.86" fill="#5cc8f5" opacity="0.6"/><circle cx="422.5" cy="298.0" r="1.11" fill="#5cc8f5" opacity="0.6"/><circle cx="433.5" cy="298.0" r="1.37" fill="#5cc8f5" opacity="0.6"/><circle cx="444.5" cy="298.0" r="1.62" fill="#5cc8f5" opacity="0.6"/><circle cx="455.5" cy="298.0" r="1.88" fill="#5cc8f5" opacity="0.6"/><circle cx="466.5" cy="298.0" r="2.13" fill="#5cc8f5" opacity="0.6"/><circle cx="477.5" cy="298.0" r="2.39" fill="#5cc8f5" opacity="0.6"/><circle cx="488.5" cy="298.0" r="2.64" fill="#5cc8f5" opacity="0.6"/><circle cx="499.5" cy="298.0" r="2.90" fill="#5cc8f5" opacity="0.6"/><circle cx="510.5" cy="298.0" r="3.15" fill="#5cc8f5" opacity="0.6"/><circle cx="521.5" cy="298.0" r="3.41" fill="#5cc8f5" opacity="0.6"/><circle cx="395.0" cy="308.0" r="0.99" fill="#5cc8f5" opacity="0.6"/><circle cx="406.0" cy="308.0" r="1.25" fill="#5cc8f5" opacity="0.6"/><circle cx="417.0" cy="308.0" r="1.50" fill="#5cc8f5" opacity="0.6"/><circle cx="428.0" cy="308.0" r="1.76" fill="#5cc8f5" opacity="0.6"/><circle cx="439.0" cy="308.0" r="2.01" fill="#5cc8f5" opacity="0.6"/><circle cx="450.0" cy="308.0" r="2.27" fill="#5cc8f5" opacity="0.6"/><circle cx="461.0" cy="308.0" r="2.52" fill="#5cc8f5" opacity="0.6"/><circle cx="472.0" cy="308.0" r="2.78" fill="#5cc8f5" opacity="0.6"/><circle cx="483.0" cy="308.0" r="3.03" fill="#5cc8f5" opacity="0.6"/><circle cx="494.0" cy="308.0" r="3.29" fill="#5cc8f5" opacity="0.6"/><circle cx="505.0" cy="308.0" r="3.54" fill="#5cc8f5" opacity="0.6"/><circle cx="516.0" cy="308.0" r="3.80" fill="#5cc8f5" opacity="0.6"/>
+    </g>
+
+    <!-- Bottom-right light-blue / white sharp slash corner -->
+    <polygon points="338,342 532,268 524,338" fill="url(#cyanShardGrad)"/>
+    <!-- Dark diagonal speed-cuts inside bottom-right shard -->
+    <polygon points="388,340 462,298 474,302 406,340" fill="#07111f"/>
+    <polygon points="424,339 484,308 492,312 438,339" fill="#07111f"/>
+    <polygon points="476,336 528,282 524,336" fill="#ffffff" opacity="0.55"/>
+  </g>
+
+  <!-- Crisp outer border highlight on top-left & bottom-right -->
+  <polyline points="56,52 544,24" stroke="#7fd8ff" stroke-width="2" opacity="0.8"/>
+  <polyline points="522,334 42,350" stroke="#185a8f" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Left connector notch (where SKILLS arrow points in) -->
+  <polygon points="56,142 18,162 54,184" fill="#050a12"/>
+  <polygon points="54,150 28,162 53,176" fill="#7fd8ff"/>
+</svg>

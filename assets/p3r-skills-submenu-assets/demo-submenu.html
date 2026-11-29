@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P3R Skills Submenu Demo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 70% 25%, #0a589c 0%, #041d4a 55%, #020b24 100%);
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      color: #ffffff;
+    }
+
+    /* Container menu utama */
+    .p3r-menu {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 240px;
+    }
+
+    .menu-item-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Tombol menu utama */
+    .menu-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 220px;
+      height: 58px;
+      padding-left: 22px;
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.18s ease, color 0.18s ease;
+      z-index: 2;
+    }
+
+    /* Efek hover/aktif khas P3R pada tombol SKILLS */
+    .has-submenu:hover .menu-btn,
+    .has-submenu:focus-within .menu-btn {
+      color: #050a12;
+      background: url('./skills-active-bar.svg') no-repeat left center / 100% 100%;
+      transform: translateX(6px);
+    }
+
+    .menu-btn:not(.skills-btn):hover {
+      color: #7fd8ff;
+      transform: translateX(8px);
+    }
+
+    /* Kotak Submenu DRAWING / GAMING / MUSIC */
+    .skills-submenu {
+      position: absolute;
+      left: 215px;
+      top: -42px;
+      width: 300px;
+      height: 190px;
+      padding: 26px 34px 24px 44px;
+      background: url('./submenu-panel.svg') no-repeat center / 100% 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+
+      /* Tersembunyi default, muncul dengan efek snap miring khas P3R */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-18px) skewX(-6deg) scale(0.95);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
+      z-index: 10;
+    }
+
+    .has-submenu:hover .skills-submenu,
+    .has-submenu:focus-within .skills-submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) skewX(0deg) scale(1);
+    }
+
+    /* Link shortcut di dalam submenu */
+    .skills-submenu a {
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      color: #8ce0ff;
+      transform: rotate(-2.5deg);
+      transition: transform 0.15s ease, color 0.15s ease, text-shadow 0.15s ease;
+    }
+
+    .skills-submenu a:first-child {
+      color: #ffffff;
+    }
+
+    .skills-submenu a:hover {
+      color: #ffffff;
+      transform: rotate(-2.5deg) translateX(10px) scale(1.05);
+      text-shadow: 0 0 12px rgba(127, 216, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="p3r-menu">
+    <!-- SKILLS dengan shortcut submenu -->
+    <div class="menu-item-wrapper has-submenu">
+      <a href="#skills" class="menu-btn skills-btn">SKILLS</a>
+
+      <div class="skills-submenu">
+        <a href="drawing.html">DRAWING</a>
+        <a href="gaming.html">GAMING</a>
+        <a href="music.html">MUSIC</a>
+      </div>
+    </div>
+
+    <div class="menu-item-wrapper">
+      <a href="about.html" class="menu-btn">ABOUT</a>
+    </div>
+
+    <div class="menu-item-wrapper">
+      <a href="project.html" class="menu-btn">PROJECT</a>
+    </div>
+  </nav>
+
+</body>
+</html>
