@@ -35,8 +35,19 @@
   });
 
   /* ---------- background videos ---------- */
+  // HP pakai still image (lihat .home-mobile-bg) — video 9.9 MB jangan di-download.
+  // jadi src dipasang dari data-src, dan cuma kalau layar desktop.
+  const desktopBg = matchMedia("(min-width: 901px)");
+  const loadBgVids = () => {
+    document.querySelectorAll("#bg video[data-src]").forEach(v => {
+      if (v.dataset.loaded) return;
+      v.dataset.loaded = "1";
+      v.src = v.dataset.src;
+      v.load();
+    });
+  };
   const playAll = () => document.querySelectorAll("#bg video:not(.loop-idle)").forEach(v => v.play().catch(() => {}));
-  document.querySelectorAll("#bg video:not(.loop-idle)").forEach(v => v.play().catch(() => {}));
+  if (desktopBg.matches) { loadBgVids(); playAll(); }
   addEventListener("pointerdown", playAll, { once: true });
 
   // seamless underwater loop (frame-exact cut, baked in the file):
@@ -45,7 +56,10 @@
   if (intro) {
     const loopV = (intro.nextElementSibling && intro.nextElementSibling.tagName === "VIDEO")
       ? intro.nextElementSibling : null;
-    if (loopV) {
+    let started = false;
+    const startIntro = () => {
+      if (!loopV || started) return;
+      started = true;
       const handoff = parseFloat(intro.dataset.handoff) || 0;
       let handed = false;
       let revealed = false;
@@ -82,7 +96,15 @@
       };
       check();
       intro.addEventListener("ended", handoffNow);
-    }
+    };
+    if (desktopBg.matches) startIntro();
+    // jendela desktop dilebarin dari ukuran HP: video baru dipasang saat itu
+    desktopBg.addEventListener("change", () => {
+      if (!desktopBg.matches) return;
+      loadBgVids();
+      playAll();
+      startIntro();
+    });
   }
 
   /* ---------- skills: background slideshow ---------- */
@@ -416,12 +438,18 @@
       sticker.addEventListener("mouseenter", show);
       sticker.addEventListener("mouseleave", hide);
 
-      // HP: hover gak ada, jadi label SKILLS di menu jadi tombol buka panel.
-      // tap pertama buka, tap kedua (selagi panel kebuka) langsung ke skills.html
+      // HP: hover gak ada, jadi label SKILLS di menu jadi tombol buka/tutup panel.
+      // tap pertama = buka, tap kedua = tutup. ke skills.html lewat batang SKILLS
+      // di dalam panel (atau tap di luar buat nutup).
       skillsMi.addEventListener("click", e => {
         if (!phone()) return;              // desktop tetap native (link biasa)
         e.preventDefault();
-        if (openedByTap) { wipe("skills.html"); return; }
+        if (openedByTap) {
+          openedByTap = false;
+          clearTimeout(hideT);
+          sticker.classList.remove("on");
+          return;
+        }
         openedByTap = true;
         place();
         show();
