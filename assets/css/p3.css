@@ -291,7 +291,9 @@ html.qa .sticker{opacity:1;visibility:visible;pointer-events:auto;transform:none
   transition:transform .18s cubic-bezier(.7,0,.25,1),color .14s;
 }
 /* miringnya sama kayak chip menu (skewX -9°), bukan italic font */
-.sticker .bar span{display:block;transform:skewX(-9deg);transform-origin:left center}
+.sticker .bar span{display:block;white-space:nowrap;min-width:0;transform:skewX(-9deg);transform-origin:left center}
+/* ikon ▶ di ujung kanan tiap batang — cuma dipakai di HP (desktop tetap desain lama) */
+.sticker .bar .bar-mark{display:none}
 /* posisi = titik tengah batang di 20% / 50% / 74% tinggi panel */
 .sticker .b1{left:16%;top:9%}   .sticker .b1 .bar{transform:rotate(9deg)}
 .sticker .b2{left:22%;top:39%}  .sticker .b2 .bar{transform:rotate(1deg)}
@@ -613,15 +615,24 @@ html.qa body.cursor-on, html.qa body.cursor-on *{cursor:auto !important}
     position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:none;
     /* dorong ke bawah: margin-top auto ngisi sisa ruang, dan otomatis jadi 0
        kalau kontennya lebih tinggi dari layar (jadi tetap bisa discroll
-       dari atas, gak kepotong) */
+       dari atas, gak kepotong).
+       margin-bottom = napas dari bar bawah (IT'S GOING DOWN NOW + jam),
+       ikut tinggi layar pakai vh/clamp biar gak buntu di HP pendek */
     margin-top:auto;
-    padding:10px 16px 22px;
+    margin-bottom:clamp(6px, 5vh, 44px);
+    padding:10px 16px 10px;
   }
   .eyebrow{font-size:11px;letter-spacing:.34em}
   .big-name{margin-bottom:14px}
   .ch{font-size:clamp(34px,11.5vw,58px)}
   .head .ch{font-size:clamp(26px,9.4vw,54px)}
-  .tagline{font-size:13px;padding:11px 14px;margin-bottom:16px;max-width:100%}
+  .tagline{
+    font-size:13px;padding:11px 14px;margin-bottom:16px;
+    /* --tagline-w diisi p3.js = jarak dari kiri tagline ke ujung kanan chip
+       SKILLS. jadi panel submenu gak pernah numpuk ke teksnya; kalimatnya
+       turun ke baris berikutnya, bukan ketutup. */
+    max-width:min(100%, var(--tagline-w, 100%));
+  }
   #menu{gap:2px}
   .mi{font-size:clamp(19px,5.8vw,28px);padding:7px 44px 7px 10px}
 
@@ -633,10 +644,26 @@ html.qa body.cursor-on, html.qa body.cursor-on *{cursor:auto !important}
     --sub-h:calc(var(--sub-w) * 1.2);
     --bar-h:19%;
   }
+  /* ikon ▶ makan tempat di kanan batang, jadi teks + padding dirapatkan
+     dikit biar "DRAWING" gak nempel ke panahnya */
+  .sticker .bar{padding:0 5.4%;font-size:calc(var(--sub-w) * .112)}
   .sticker .b0{display:block;left:22%;top:3.5%}
   .sticker .b1{left:16%;top:27%}
   .sticker .b2{left:22%;top:50.5%}
   .sticker .b3{left:6%;top:74%}
+
+  /* ujung tail bisa digeser p3.js (--tail-top) supaya tetap nunjuk ke item
+     SKILLS walau badan panelnya ke-clamp ke atas gara-gara layar pendek */
+  .sticker .tail{top:var(--tail-top, 1%)}
+
+  /* ikon ▶ di tiap batang submenu: rata kanan, sejajar tengah teks,
+     ikut miring bareng batangnya. warnanya sama dengan panah di menu kiri */
+  .sticker .bar .bar-mark{
+    display:block;flex:none;margin-left:auto;
+    font-size:.55em;line-height:1;font-style:normal;
+    color:var(--blue-mid);
+    transform:skewX(-9deg) rotate(8deg);
+  }
 
   /* scrim desktop cuma menggelapkan sisi kiri — di HP kontennya selebar layar,
      jadi diganti gelap merata biar teks di atas foto/video tetap kebaca */

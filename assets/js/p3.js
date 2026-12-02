@@ -374,31 +374,69 @@
       // (geser .sel 22px) otomatis ikut, gak perlu offset manual lagi.
       const phone = () => matchMedia("(max-width: 900px)").matches;
 
+      const root = document.documentElement;
       const place = () => {
         const host = sticker.offsetParent || sticker.parentElement;
         // buang override lebar dari hitungan sebelumnya, ukur lebar dasar dari CSS
         sticker.style.removeProperty("--sub-w");
         const pr = host.getBoundingClientRect();
-        const cr = skillsMi.getBoundingClientRect();
+        let cr = skillsMi.getBoundingClientRect();
         // celah 12px dari ujung kanan chip; tail berhenti di kanan panah ▶
         let left = cr.right - pr.left + 12;
         // sisi atas panel turun 0.4x tinggi label dari sisi atas chip
         let top = cr.top - pr.top + cr.height * .4;
 
         if (phone()) {
-          // HP: popover 4 batang (SKILLS/DRAWING/GAMING/MUSIC), tingginya 1.2x
-          // lebar (lihat media query). lebarnya dipatok ke sisa ruang di kanan
-          // chip biar gak pernah keluar layar
+          // 1) kotak deskripsi dipersempit sampai ujung kanan chip SKILLS,
+          //    biar panel submenu gak pernah nutupin teksnya. dihitung DULU,
+          //    lalu rect chip dibaca ulang (tagline jadi lebih tinggi = chip geser)
+          const tl = document.querySelector(".tagline");
+          if (tl) {
+            const tlr = tl.getBoundingClientRect();
+            const cap = Math.max(132, Math.round(cr.right - tlr.left - 12));
+            root.style.setProperty("--tagline-w", cap + "px");
+            cr = skillsMi.getBoundingClientRect();
+            left = cr.right - pr.left + 12;
+          }
+
+          // 2) lebar panel: selebar mungkin, tapi gak boleh keluar layar.
+          //    di layar pendek (landscape HP) tinggi panel ikut dibatasi biar
+          //    gak mendominasi setengah layar
+          const sc = host.scrollTop || 0;              // #stage bisa discroll di layar pendek
           const room = (pr.width - left - 10) / 1.13;  // 1.13: rotasi + bayangan lapis
-          const w = Math.max(110, Math.min(pr.width * .56, 205, room));
+          const hCap = (pr.height * .62) / 1.29;       // 1.29: 1.2 (--sub-h) + rotasi 4°
+          const w = Math.max(110, Math.min(pr.width * .56, 205, room, hCap));
           if (left + w * 1.13 > pr.width - 4) left = Math.max(6, pr.width - 4 - w * 1.13);
-          const h = w * 1.2 + 16;                     // +16: rotasi + bayangan lapis
-          if (top + h > pr.height - 4) top = Math.max(4, pr.height - 4 - h);
+
+          // 3) tinggi panel (--sub-h = w * 1.2 di media query) + ruang rotasi 4°
+          const subH = w * 1.2;
+          const foot = subH + w * .09;
+          const hud = document.getElementById("hud-bottom");
+          // semua dihitung di ruang-konten stage (+scrollTop), biar tetap bener
+          // waktu halaman home discroll di HP pendek
+          const bot = (hud ? hud.getBoundingClientRect().top : innerHeight) - pr.top + sc;
+          const cy = cr.top - pr.top + sc + cr.height / 2;   // titik tengah chip SKILLS
+
+          // ideal: ujung runcing tail pas di tengah chip (tail 12.5% tinggi
+          // panel, ujungnya di 30% tinggi tail → .0375 * subH dari atas tail)
+          let ty = cy - subH * .0475;
+          ty = Math.max(sc + 6, Math.min(ty, bot - 8 - foot));
+          // kalau panelnya ke-clamp (layar pendek), tail-nya yang digeser turun,
+          // jadi tetap nunjuk ke SKILLS — bukan ngambang di atasnya
+          let pct = (cy - ty) / subH - .0375;
+          pct = Math.max(.02, Math.min(.86, pct));
+          sticker.style.setProperty("--tail-top", (pct * 100).toFixed(2) + "%");
+          sticker.style.setProperty("--tail-top", (pct * 100).toFixed(2) + "%");
+
           sticker.style.setProperty("--sub-w", w.toFixed(1) + "px");
           sticker.style.left = left + "px";
-          sticker.style.top = top + "px";
+          sticker.style.top = ty + "px";
           return;
         }
+
+        // desktop: balikin semua override HP
+        root.style.removeProperty("--tagline-w");
+        sticker.style.removeProperty("--tail-top");
 
         const baseW = sticker.offsetWidth || 183;
         // kalau layar pendek: panelnya yang DIKECILIN (bukan digeser ke atas),
@@ -413,6 +451,11 @@
       };
       place();
       addEventListener("resize", place);
+      // #stage bisa discroll di HP pendek (landscape) → posisi panel ikut scroll
+      const scrollHost = sticker.offsetParent || sticker.parentElement;
+      if (scrollHost) scrollHost.addEventListener("scroll", () => {
+        if (sticker.classList.contains("on")) place();
+      }, { passive: true });
       // font pakai font-display:swap — ukuran chip berubah setelah font asli masuk,
       // jadi posisi dihitung ulang begitu font siap (ini yang bikin panel meleset
       // kalau window gak full screen / di-zoom)
