@@ -35,9 +35,8 @@
   });
 
   /* ---------- background videos ---------- */
-  // HP pakai still image (lihat .home-mobile-bg) — video 9.9 MB jangan di-download.
-  // jadi src dipasang dari data-src, dan cuma kalau layar desktop.
-  const desktopBg = matchMedia("(min-width: 901px)");
+  // src disimpan di data-src supaya pemasangannya terkendali (bisa ditunda
+  // sampai poster tampil), lalu intro/loop dijalankan di semua ukuran layar.
   const loadBgVids = () => {
     document.querySelectorAll("#bg video[data-src]").forEach(v => {
       if (v.dataset.loaded) return;
@@ -47,7 +46,8 @@
     });
   };
   const playAll = () => document.querySelectorAll("#bg video:not(.loop-idle)").forEach(v => v.play().catch(() => {}));
-  if (desktopBg.matches) { loadBgVids(); playAll(); }
+  loadBgVids();
+  playAll();
   addEventListener("pointerdown", playAll, { once: true });
 
   // seamless underwater loop (frame-exact cut, baked in the file):
@@ -97,14 +97,7 @@
       check();
       intro.addEventListener("ended", handoffNow);
     };
-    if (desktopBg.matches) startIntro();
-    // jendela desktop dilebarin dari ukuran HP: video baru dipasang saat itu
-    desktopBg.addEventListener("change", () => {
-      if (!desktopBg.matches) return;
-      loadBgVids();
-      playAll();
-      startIntro();
-    });
+    startIntro();
   }
 
   /* ---------- skills: background slideshow ---------- */

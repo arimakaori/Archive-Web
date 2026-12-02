@@ -574,12 +574,17 @@ html.qa body.cursor-on, html.qa body.cursor-on *{cursor:auto !important}
 
 /* ---------- ≤900px: HP & tablet — semua 1 kolom ---------- */
 @media (max-width:900px){
-  /* home di HP: video dive (9.9 MB) diganti still crop dari frame yang sama.
-     kuota aman, dan karakter tetap kebaca di layar tegak. */
-  body[data-page="home"] .home-vid{display:none}
+  /* home di HP: videonya TETAP muter, cuma jendela crop-nya digeser ke area
+     close-up (kabel / headphone / wajah). object-position 19% karena elemennya
+     di-mirror scaleX(-1) — jadi crop-nya dihitung dari sisi sebaliknya.
+     still image di bawahnya tetap jadi poster sampai video siap. */
+  body[data-page="home"] .home-vid{
+    object-position:19% 62%;
+    transform:scaleX(-1) scale(1.06);
+  }
   #bg .home-mobile-bg{
     display:block;width:100%;height:100%;
-    object-fit:cover;object-position:center 85%;opacity:1;
+    object-fit:cover;object-position:center;opacity:1;
   }
   /* HUD dirapatkan; hint keyboard dibuang (di HP gak ada keyboard) */
   #hud-top{padding:12px 14px 0;gap:8px;flex-wrap:wrap}
@@ -596,11 +601,21 @@ html.qa body.cursor-on, html.qa body.cursor-on *{cursor:auto !important}
   #bgm-chip .lbl{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   /* home: ikut alur dokumen, bukan absolute lagi —
-     layar pendek tinggal discroll, gak numpuk ke HUD atas */
-  #stage{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+     layar pendek tinggal discroll, gak numpuk ke HUD atas.
+     flex + margin auto = konten turun ke tengah-bawah tapi tetap aman:
+     kalau kontennya lebih tinggi dari layar, auto margin jadi 0 dan
+     halaman discroll dari atas seperti biasa. */
+  #stage{
+    display:flex;flex-direction:column;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
   #home{
     position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:none;
-    padding:10px 16px 18px;
+    /* dorong ke bawah: margin-top auto ngisi sisa ruang, dan otomatis jadi 0
+       kalau kontennya lebih tinggi dari layar (jadi tetap bisa discroll
+       dari atas, gak kepotong) */
+    margin-top:auto;
+    padding:10px 16px 22px;
   }
   .eyebrow{font-size:11px;letter-spacing:.34em}
   .big-name{margin-bottom:14px}
