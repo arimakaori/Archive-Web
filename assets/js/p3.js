@@ -357,25 +357,35 @@
     if (sticker && skillsMi) {
       // tancap di kanan chip SKILLS. semua dihitung dari rect → transform chip
       // (geser .sel 22px) otomatis ikut, gak perlu offset manual lagi.
+      const phone = () => matchMedia("(max-width: 900px)").matches;
+
       const place = () => {
-        // di HP panelnya bukan popover lagi (jadi kartu statis di bawah menu,
-        // lihat media query) — JS gak boleh maksa left/top absolut
-        if (matchMedia("(max-width: 900px)").matches) {
-          sticker.style.removeProperty("left");
-          sticker.style.removeProperty("top");
-          sticker.style.removeProperty("--sub-w");
-          return;
-        }
         const host = sticker.offsetParent || sticker.parentElement;
         // buang override lebar dari hitungan sebelumnya, ukur lebar dasar dari CSS
         sticker.style.removeProperty("--sub-w");
-        const baseW = sticker.offsetWidth || 183;
         const pr = host.getBoundingClientRect();
         const cr = skillsMi.getBoundingClientRect();
         // celah 12px dari ujung kanan chip; tail berhenti di kanan panah ▶
-        const left = cr.right - pr.left + 12;
+        let left = cr.right - pr.left + 12;
         // sisi atas panel turun 0.4x tinggi label dari sisi atas chip
-        const top = cr.top - pr.top + cr.height * .4;
+        let top = cr.top - pr.top + cr.height * .4;
+
+        if (phone()) {
+          // HP: popover 4 batang (SKILLS/DRAWING/GAMING/MUSIC), tingginya 1.2x
+          // lebar (lihat media query). lebarnya dipatok ke sisa ruang di kanan
+          // chip biar gak pernah keluar layar
+          const room = (pr.width - left - 10) / 1.13;  // 1.13: rotasi + bayangan lapis
+          const w = Math.max(110, Math.min(pr.width * .56, 205, room));
+          if (left + w * 1.13 > pr.width - 4) left = Math.max(6, pr.width - 4 - w * 1.13);
+          const h = w * 1.2 + 16;                     // +16: rotasi + bayangan lapis
+          if (top + h > pr.height - 4) top = Math.max(4, pr.height - 4 - h);
+          sticker.style.setProperty("--sub-w", w.toFixed(1) + "px");
+          sticker.style.left = left + "px";
+          sticker.style.top = top + "px";
+          return;
+        }
+
+        const baseW = sticker.offsetWidth || 183;
         // kalau layar pendek: panelnya yang DIKECILIN (bukan digeser ke atas),
         // biar tetap nempel di chip dan gak nabrak HUD
         const hud = document.getElementById("hud-bottom");
@@ -393,14 +403,37 @@
       // kalau window gak full screen / di-zoom)
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
       addEventListener("load", place);
+      // HUD bawah bisa berubah tinggi (chip BGM / label lagu kepanjangan) →
+      // ruang panel ikut berubah. ResizeObserver bikin posisi selalu ikut
+      const hostEl = sticker.offsetParent || sticker.parentElement;
+      if (hostEl && window.ResizeObserver) new ResizeObserver(() => place()).observe(hostEl);
 
-      let hideT = null;
+      let hideT = null, openedByTap = false;
       const show = () => { clearTimeout(hideT); sticker.classList.add("on"); };
       const hide = () => { clearTimeout(hideT); hideT = setTimeout(() => sticker.classList.remove("on"), 220); };
       skillsMi.addEventListener("mouseenter", show);
       skillsMi.addEventListener("mouseleave", hide);
       sticker.addEventListener("mouseenter", show);
       sticker.addEventListener("mouseleave", hide);
+
+      // HP: hover gak ada, jadi label SKILLS di menu jadi tombol buka panel.
+      // tap pertama buka, tap kedua (selagi panel kebuka) langsung ke skills.html
+      skillsMi.addEventListener("click", e => {
+        if (!phone()) return;              // desktop tetap native (link biasa)
+        e.preventDefault();
+        if (openedByTap) { wipe("skills.html"); return; }
+        openedByTap = true;
+        place();
+        show();
+      });
+
+      // tap di luar panel = tutup
+      addEventListener("pointerdown", e => {
+        if (!phone() || !openedByTap) return;
+        if (skillsMi.contains(e.target) || sticker.contains(e.target)) return;
+        openedByTap = false;
+        sticker.classList.remove("on");
+      }, { passive: true });
     }
   }
 
