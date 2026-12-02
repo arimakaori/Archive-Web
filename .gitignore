@@ -2,6 +2,9 @@
 _qa/
 _frames/
 
+# catatan pribadi — jangan ikut ke-deploy
+PLAN.md
+
 # file mentah video — besar, cuma bahan, bukan yang dipakai halaman
 assets/video/Makoto-loop2menit.mp4
 assets/video/_source/

@@ -358,6 +358,14 @@
       // tancap di kanan chip SKILLS. semua dihitung dari rect → transform chip
       // (geser .sel 22px) otomatis ikut, gak perlu offset manual lagi.
       const place = () => {
+        // di HP panelnya bukan popover lagi (jadi kartu statis di bawah menu,
+        // lihat media query) — JS gak boleh maksa left/top absolut
+        if (matchMedia("(max-width: 900px)").matches) {
+          sticker.style.removeProperty("left");
+          sticker.style.removeProperty("top");
+          sticker.style.removeProperty("--sub-w");
+          return;
+        }
         const host = sticker.offsetParent || sticker.parentElement;
         // buang override lebar dari hitungan sebelumnya, ukur lebar dasar dari CSS
         sticker.style.removeProperty("--sub-w");
@@ -396,11 +404,11 @@
     }
   }
 
-  // select sfx di SEMUA elemen clickable (chip, card, back, frame, dll)
+  // select sfx di SEMUA elemen clickable (chip, card, frame, dll)
   // .mi dikecualikan — punya handler sendiri (hover = select)
   let lastHoverEl = null;
   document.addEventListener("mouseover", e => {
-    const t = e.target.closest("a, button, .card, .chip, .back, .frame");
+    const t = e.target.closest("a, button, .card, .chip, .frame");
     if (t && t !== lastHoverEl && !t.classList.contains("mi")) { lastHoverEl = t; play(); }
   }, { passive: true });
 
@@ -439,7 +447,7 @@
         if (e.target !== lastT) {
           lastT = e.target;
           const t = e.target;
-          cur.classList.toggle("link", !!(t.closest && t.closest("a,button,.mi,.card,.chip,.frame,input,textarea,.back")));
+          cur.classList.toggle("link", !!(t.closest && t.closest("a,button,.mi,.card,.chip,.frame,input,textarea")));
         }
       }, { passive: true });
 
